@@ -36,7 +36,7 @@ export type ProformaInvoiceForm = Omit<
 >;
 
 export const PROFORMA_INVOICE_STORAGE_KEY = "tts-proforma-invoices";
-export const PROFORMA_RECEIPTS_STORAGE_KEY = "tts-proforma-receipts";
+export const PROFORMA_RECEIPT_STORAGE_KEY = "tts-proforma-receipts";
 
 export const ProformaReceiptRecordSchema = z.object({
   invoiceId: z.string(),
@@ -61,7 +61,10 @@ export type ProformaReceiptRecord = z.infer<typeof ProformaReceiptRecordSchema>;
 export type ProformaReceiptFormValues = Omit<ProformaReceiptRecord, "amount"> & {
   amount: string;
 };
-export type ProformaReceiptLocationState = { invoice?: ProformaInvoice };
+export type ProformaReceiptLocationState = {
+  invoice?: ProformaInvoice;
+  receipt?: ProformaReceiptRecord;
+};
 export type ProformaCurrencyTotals = { subtotal: number; vat: number; gross: number };
 export type ProformaReceiptStatus = ProformaReceiptRecord["status"];
 export const PROFORMA_RECEIPT_STATUSES = ClientReceiptStatusSchema.options;

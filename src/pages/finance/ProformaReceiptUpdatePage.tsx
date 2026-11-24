@@ -18,7 +18,6 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { DEMO_BANKS } from "../master/banks/bankData";
 import {
   PROFORMA_RECEIPT_STATUSES,
-  PROFORMA_RECEIPTS_STORAGE_KEY,
   PROFORMA_INVOICE_STORAGE_KEY,
   PROFORMA_CLIENTS,
   ProformaReceiptRecordSchema,
@@ -27,7 +26,6 @@ import {
   type ProformaCurrencyTotals,
   type ProformaReceiptFormValues,
   type ProformaReceiptLocationState,
-  type ProformaReceiptRecord,
   type ProformaReceiptStatus,
 } from "./types/proformaInvoice.types";
 
@@ -100,29 +98,10 @@ const createInitialReceiptForm = (
 const loadReceiptForm = (
   invoice: ProformaInvoice,
   invoiceTotal?: number,
-): { form: ProformaReceiptFormValues; error: string } => {
-  const initialForm = createInitialReceiptForm(invoice, invoiceTotal);
-  try {
-    const stored: unknown = JSON.parse(
-      window.localStorage.getItem(PROFORMA_RECEIPTS_STORAGE_KEY) ?? "[]",
-    );
-    if (!Array.isArray(stored)) {
-      throw new Error("Saved proforma receipt data has an invalid format.");
-    }
-
-    const records = stored.map((item) => ProformaReceiptRecordSchema.parse(item));
-    const savedReceipt = records.find((item) => item.invoiceId === invoice.id);
-    return savedReceipt
-      ? { form: { ...savedReceipt, amount: String(savedReceipt.amount) }, error: "" }
-      : { form: initialForm, error: "" };
-  } catch (error) {
-    console.error("Could not load proforma receipt details.", error);
-    return {
-      form: initialForm,
-      error: error instanceof Error ? error.message : "Could not load proforma receipt details.",
-    };
-  }
-};
+): { form: ProformaReceiptFormValues; error: string } => ({
+  form: createInitialReceiptForm(invoice, invoiceTotal),
+  error: "",
+});
 
 const readFileAsDataUrl = (file: File): Promise<string> =>
   new Promise((resolve, reject) => {
@@ -415,32 +394,14 @@ function ProformaReceiptForm({
     }
 
     try {
-      const stored: unknown = JSON.parse(
-        window.localStorage.getItem(PROFORMA_RECEIPTS_STORAGE_KEY) ?? "[]",
-      );
-      if (!Array.isArray(stored)) {
-        throw new Error("Saved proforma receipt data has an invalid format.");
-      }
-
-      const receipts: ProformaReceiptRecord[] = stored.map((item) =>
-        ProformaReceiptRecordSchema.parse(item),
-      );
-      const updatedReceipt = ProformaReceiptRecordSchema.parse({ ...form, amount });
-      const existingIndex = receipts.findIndex(
-        (receipt) => receipt.invoiceId === updatedReceipt.invoiceId,
-      );
-      if (existingIndex === -1) {
-        receipts.push(updatedReceipt);
-      } else {
-        receipts[existingIndex] = updatedReceipt;
-      }
-
-      window.localStorage.setItem(PROFORMA_RECEIPTS_STORAGE_KEY, JSON.stringify(receipts));
+      ProformaReceiptRecordSchema.parse({ ...form, amount });
       setSaved(true);
-    } catch (saveError) {
-      console.error("Could not save proforma receipt details.", saveError);
+    } catch (validationError) {
+      console.error("Proforma receipt details are invalid.", validationError);
       setError(
-        saveError instanceof Error ? saveError.message : "Could not save proforma receipt details.",
+        validationError instanceof Error
+          ? validationError.message
+          : "Proforma receipt details are invalid.",
       );
     }
   };
@@ -615,7 +576,11 @@ function ProformaReceiptForm({
       </Paper>
 
       {error && <Alert severity="error">{error}</Alert>}
-      {saved && <Alert severity="success">Receipt details saved.</Alert>}
+      {saved && (
+        <Alert severity="success">
+          Receipt details validated. Changes will reset when you refresh the page.
+        </Alert>
+      )}
 
       <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 1 }}>
         <Button

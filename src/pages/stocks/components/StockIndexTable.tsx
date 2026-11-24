@@ -493,6 +493,9 @@ export default function StockIndexTable({ filters }: StockIndexTableProps) {
                     </Button>
                 </DialogActions>
             </Dialog>
+
+
+            {/*   Delete Dialog */}
             <Dialog
                 open={deleteTarget !== null}
                 onClose={() => setDeleteTarget(null)}
@@ -521,7 +524,7 @@ export default function StockIndexTable({ filters }: StockIndexTableProps) {
                     >
                         <DeleteOutlinedIcon sx={{ fontSize: 32 }} />
                     </Box>
-                    <Typography variant="h6" component="h2" fontWeight={700}>Delete stock?</Typography>
+                    <Typography variant="h6" component="h2" fontWeight={700}>Delete Proforma Invoice?</Typography>
                 </DialogTitle>
                 <DialogContent sx={{ textAlign: "center", pb: 1 }}>
                     <Typography id="delete-stock-index-description" variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
@@ -556,6 +559,7 @@ export default function StockIndexTable({ filters }: StockIndexTableProps) {
                     </Button>
                 </DialogActions>
             </Dialog>
+            {/*   End Of Delete Dialog */}
         </Paper>
         </>
     );

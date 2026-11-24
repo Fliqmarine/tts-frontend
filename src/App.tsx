@@ -64,6 +64,7 @@ import ProformaInvoiceCreatePage from "./pages/finance/ProformaInvoiceCreatePage
 import ProformaInvoiceEditPage from "./pages/finance/ProformaInvoiceEditPage";
 import ProformaInvoiceIndexPage from "./pages/finance/ProformaInvoiceIndexPage";
 import ProformaReceiptUpdatePage from "./pages/finance/ProformaReceiptUpdatePage";
+import ProformaReceiptUpdateEditPage from "./pages/finance/ProformaReceiptUpdateEditPage";
 import ProformaInvoiceReceiptIndexPage from "./pages/finance/ProformaInvoiceReceiptIndexPage";
 
 
@@ -151,6 +152,7 @@ function App() {
                   <Route path="/finance/proforma-invoices/edit/:invoiceId" element={<ProformaInvoiceEditPage />} />
                   <Route path="/finance/proforma-invoices/receipt-update/:invoiceId" element={<ProformaReceiptUpdatePage />} />
                   <Route path="/finance/proforma-invoice-receipts" element={<ProformaInvoiceReceiptIndexPage />} />
+                  <Route path="/finance/proforma-receipts/edit/:invoiceId" element={<ProformaReceiptUpdateEditPage />} />
 
                 </Route>
             </Routes>

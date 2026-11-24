@@ -44,6 +44,7 @@ export const VendorInvoiceRowSchema = z.object({
   bank: z.string(),
   vessel: z.string(),
   modeOfArrival: z.string(),
+  
 });
 export type VendorInvoiceRow = z.infer<typeof VendorInvoiceRowSchema>;
 
