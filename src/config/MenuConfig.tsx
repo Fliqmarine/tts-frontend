@@ -180,11 +180,7 @@ export const navigationMenus: NavigationMenu[] = [
                 path: "/finance/client-receipt",
                 icon: <PaidIcon fontSize="small" />,
             },
-            {
-                label: "Invoice Report",
-                path: "/finance/invoice-report",
-                icon: <AssessmentIcon fontSize="small" />,
-            },
+           
             {
                 label: "Vendor Payment",
                 path: "/finance/vendor-payment",
@@ -226,14 +222,19 @@ export const navigationMenus: NavigationMenu[] = [
                 icon: <BarChartIcon fontSize="small" />,
             },
             {
-                label: "Profit and Loss",
-                path: "/report/profit-and-loss",
-                icon: <TrendingUpIcon fontSize="small" />,
+                label: "Invoice Report",
+                path: "/report/invoice-report",
+                icon: <AssessmentIcon fontSize="small" />,
             },
             {
                 label: "Client Summary",
                 path: "/report/client-summary",
                 icon: <GroupIcon fontSize="small" />,
+            },
+            {
+                label: "Profit and Loss",
+                path: "/report/profit-and-loss",
+                icon: <TrendingUpIcon fontSize="small" />,
             },
         ],
     },

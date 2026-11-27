@@ -9,7 +9,7 @@ import type {
   InvoiceReportFilterProps,
   InvoiceReportFilters,
   InvoiceReportSelectFilterKey,
-} from "../types/invoiceReport.types";
+} from "../../finance/types/invoiceReport.types";
 
 const fieldSx = {
   minWidth: 0,

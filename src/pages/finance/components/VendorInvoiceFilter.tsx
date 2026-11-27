@@ -6,7 +6,7 @@ import { useState } from "react";
 import type {
   VendorInvoiceFilters,
   VendorInvoiceSelectFilterKey,
-} from "../types/vendorInvoice.types";
+} from "../types/vendor.types";
 
 type Props = {
   filters: VendorInvoiceFilters;
@@ -16,18 +16,19 @@ type Props = {
 
 const selectFields: { key: VendorInvoiceSelectFilterKey; label: string; defaultOptions: string[] }[] = [
   { key: "vendor", label: "Vendor", defaultOptions: [] },
+  { key: "vendorInvoiceNo", label: "Vendor Invoice No",defaultOptions: [] },
+  { key: "manifestNo", label: "Manifest No",defaultOptions: [] },
   { key: "vessel", label: "Vessel", defaultOptions: [] },
-  { key: "modeOfArrival", label: "Mode of Arrival", defaultOptions: [] },
-  { key: "status", label: "Status", defaultOptions: ["Draft", "Unpaid", "Partially Paid", "Paid", "Overdue"] },
-  { key: "bank", label: "Bank", defaultOptions: [] },
+    { key: "status", label: "Status", defaultOptions: ["Unpaid", "Partially Paid", "Paid", "Overdue"] },
+
 ];
 
 const extraFields: { key: keyof VendorInvoiceFilters; label: string; type?: "date" }[] = [
-  { key: "vendorInvoiceNo", label: "Vendor Invoice No" },
-  { key: "fliqInvoiceNo", label: "Fliq Invoice No" },
-  { key: "manifestNo", label: "Manifest No" },
+  { key: "ttsInvoiceNo", label: "Invoice No" },
   { key: "fromDate", label: "Date From", type: "date" },
   { key: "toDate", label: "Date To", type: "date" },
+  { key: "modeOfArrival", label: "Mode of Arrival" },
+  { key: "bank", label: "Bank" },
 ];
 
 const fieldSx = {

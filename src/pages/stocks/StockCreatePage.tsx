@@ -132,7 +132,7 @@ const hidePlaceholderSx = (hasValue: boolean) => ({
 });
 
 
-function CreateStockPage({ onChange }: StockCreatePageProps) {
+function StockCreatePage({ onChange }: StockCreatePageProps) {
     const theme = useTheme();
     //* Below 900px (md) tables are replaced with stacked cards
     const isMobile = useMediaQuery(theme.breakpoints.down("md"));
@@ -214,8 +214,6 @@ function CreateStockPage({ onChange }: StockCreatePageProps) {
     const hasImages = uploadedFiles.some(f => f.type.startsWith('image/'));
     const documentFiles = uploadedFiles.filter(f => !f.type.startsWith('image/'));
     const imageFiles = uploadedFiles.filter(f => f.type.startsWith('image/'));
-
-
 
     const [arrivalDate, setArrivalDate] = useState('');
     const [entryDate, setEntryDate] = useState('');
@@ -996,4 +994,4 @@ function CreateStockPage({ onChange }: StockCreatePageProps) {
     );
 }
 
-export default CreateStockPage;
+export default StockCreatePage;

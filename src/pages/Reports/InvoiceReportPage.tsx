@@ -8,7 +8,7 @@ import {
   getInvoiceReportRows,
   type InvoiceReportFilters,
   type InvoiceReportRow,
-} from "./types/invoiceReport.types";
+} from "../finance/types/invoiceReport.types";
 
 export default function InvoiceReport() {
   const [initialData] = useState(() => {

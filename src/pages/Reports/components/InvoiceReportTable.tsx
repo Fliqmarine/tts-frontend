@@ -23,7 +23,7 @@ import {
 import type {
   InvoiceReportFilters,
   InvoiceReportRow,
-} from "../types/invoiceReport.types";
+} from "../../finance/types/invoiceReport.types";
 
 type Props = {
   filters: InvoiceReportFilters;

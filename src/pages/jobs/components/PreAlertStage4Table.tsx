@@ -422,28 +422,16 @@ export default function PreAlertStage4Table({ filters, rows: suppliedRows }: Pre
                     <Button
                       size="small"
                       variant="contained"
-                      sx={{
-                        borderRadius: 1.5, whiteSpace: "nowrap", textTransform: "none", color: "common.white",
-                        backgroundImage: "linear-gradient(135deg, #4CAF50 0%, #2E7D32 55%, #1B5E20 100%)",
-                        boxShadow: "0 2px 6px rgba(46,125,50,0.30)",
-                        transition: "transform .15s ease, box-shadow .2s ease",
-                        "&:hover": {
-                          backgroundImage: "linear-gradient(135deg, #43A047 0%, #1B5E20 55%, #145218 100%)",
-                          boxShadow: "0 4px 12px rgba(46,125,50,0.40)",
-                          transform: "translateY(-1px)",
-                        },
-                      }}
+                      color="excelGreen"
                       onClick={() => navigate("/invoices/main-invoice-create", { state: { preAlert: row } })}
+                      sx={{ color:"white" }}
                     >
                       Create Invoice
                     </Button>
 
-                    <Button size="small" variant="contained" sx={{
-                      borderRadius: 1.5, whiteSpace: "nowrap", textTransform: "none", color: "common.white",
-                      backgroundImage: "linear-gradient(135deg, #5C7CFA 0%, #3D5AFE 55%, #2A3ECF 100%)",
-                      boxShadow: "0 2px 6px rgba(61,90,254,0.30)",
-                      transition: "transform .15s ease, box-shadow .2s ease",
-                      "&:hover": { backgroundImage: "linear-gradient(135deg, #4C6EF5 0%, #334DE6 55%, #2538BD 100%)", boxShadow: "0 4px 12px rgba(61,90,254,0.40)", transform: "translateY(-1px)" },
+                    <Button size="small" variant="contained" 
+                      sx={{
+                        color: "common.white",
                       }}
                       onClick={() => navigate(`/jobs/edit-vendor-details/${row.id}`, { state: { preAlert: row } })}
                     >
@@ -453,19 +441,9 @@ export default function PreAlertStage4Table({ filters, rows: suppliedRows }: Pre
                     <Button
                       size="small"
                       variant="contained"
+                      color="error"
                       sx={{
-                        borderRadius: 1.5,
-                        whiteSpace: "nowrap",
-                        textTransform: "none",
                         color: "common.white",
-                        backgroundImage: "linear-gradient(135deg, #EF5350 0%, #D32F2F 55%, #B71C1C 100%)",
-                        boxShadow: "0 2px 6px rgba(211,47,47,0.30)",
-                        transition: "transform .15s ease, box-shadow .2s ease",
-                        "&:hover": {
-                          backgroundImage: "linear-gradient(135deg, #E53935 0%, #C62828 55%, #9F1717 100%)",
-                          boxShadow: "0 4px 12px rgba(211,47,47,0.40)",
-                          transform: "translateY(-1px)",
-                        },
                       }}
                       onClick={() => navigate("/invoices/extra-invoice-create", { state: { preAlert: row } })}
                     >

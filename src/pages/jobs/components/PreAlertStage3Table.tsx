@@ -348,58 +348,26 @@ export default function PreAlertStage3Table({ filters, rows: suppliedRows }: Pre
                     <Button
                       variant="contained"
                       size="small"
-                      // disableElevation
+                      color="excelGreen"
                       onClick={() => {
                         setMailSentTarget(row);
                         setMailSentValue(row.mailSent ?? "");
                       }}
-                      sx={{
-                        borderRadius: 1.5,
-                        minWidth: 80,
-                        // whiteSpace: "nowrap",
-                        textTransform: "none",
-                        backgroundImage: "linear-gradient(135deg, #3FBF88 0%, #35A875 55%, #2C9366 100%)",
-                        boxShadow: "0 2px 6px rgba(53,168,117,0.30)",
-                        transition: "transform .15s ease, box-shadow .2s ease, background-color .2s ease",
-
-                        "&:hover": {
-                          backgroundColor: "#2C9366",
-                          backgroundImage: "linear-gradient(135deg, #35A875 0%, #2C9366 55%, #27865D 100%)",
-                          boxShadow: "0 4px 12px rgba(53,168,117,0.40)",
-                          transform: "translateY(-1px)",
-                        },
-                      }}
+                      sx={{ color:"white" }}
                     >
                       Mail Sent
                     </Button>                    
+                    
                     <Button 
                       variant="contained"
                       size="small"
+                      color="primary"
                       onClick={() => { 
                         setClubManifestTarget(row); setClubManifestJobs(row.clubManifestNos ?? []); 
                       }}
-                      sx={{
-                        borderRadius: 1.3,
-                        minWidth: 100,
-                        textTransform: "none",
-                        backgroundImage: "linear-gradient(135deg, #7B8FFF 0%, #3D5AFE 55%, #2A3ECF 100%)",
-                        boxShadow: "0 3px 8px rgba(61, 90, 254, 0.24)",
-                        "&:hover": {
-                          backgroundImage: "linear-gradient(135deg, #6B82FF 0%, #334DE6 55%, #2538BD 100%)",
-                          boxShadow: "0 5px 12px rgba(61, 90, 254, 0.32)",
-                          transform: "translateY(-1px)",
-                        },
-                      }} 
-                      
-                      
-                      
-                      
-                      
-                      
-                      
-                      
-                      
-                      >Club Manifest</Button>
+                      >Club Manifest
+                    </Button>
+
                     <Tooltip disableInteractive title="Email"><IconButton size="small" color="success" aria-label="Email Pre-Alert" onClick={() => mailRow(row)}><MailOutlineIcon fontSize="small" /></IconButton></Tooltip>
                     <Tooltip disableInteractive title="Cancel Pre-Alert">
                       <IconButton size="small" color="error" aria-label="Cancel Pre-Alert" onClick={() => setCancelTarget(row)}>

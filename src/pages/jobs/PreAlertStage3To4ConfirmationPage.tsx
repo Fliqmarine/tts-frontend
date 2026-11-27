@@ -16,7 +16,7 @@ import {
   type VendorDocumentKey,
   type VendorInvoice,
   type VendorPreAlertRow,
-} from "./types/vendor.types";
+} from "../finance/types/vendor.types";
 
 const STAGE3_STORAGE_KEY = "tts-demo-pre-alert-stage-3";
 const STAGE4_STORAGE_KEY = "tts-demo-pre-alert-stage-4";

@@ -4,6 +4,7 @@ import type { Currency } from "./types/currency.types.ts";
 import CurrencyIndexHeader from "./components/Header.tsx";
 import CurrencyIndexTable from "./components/Table.tsx";
 import CurrencyDialog from "./components/CurrencyDialog.tsx";
+import { readCurrencyMaster, saveCurrencyMaster } from "./currencyStore";
 
 export default function CurrenciesIndex() {
     const [drawerOpen, setDrawerOpen] = useState(false);
@@ -25,7 +26,9 @@ export default function CurrenciesIndex() {
     };
 
     const handleDrawerSubmit = (data: Currency) => {
-        console.log("Drawer submitted:", data);
+        const currencies = readCurrencyMaster();
+        const currency = { ...data, id: data.id || Math.max(0, ...currencies.map(({ id }) => id)) + 1 };
+        saveCurrencyMaster([...currencies.filter(({ id }) => id !== currency.id), currency]);
         setDrawerOpen(false);
         setEditCurrency(null);
     };

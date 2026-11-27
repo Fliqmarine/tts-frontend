@@ -5,15 +5,8 @@ import type { Currency } from "../types/currency.types";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
-import { useState } from "react";
-
-const demoData: Currency[] = [
-    { id: 1, code: "USD", country: "United States", currency: "US Dollar", symbol: "$", active: true, conversion_rate: 1.00 },
-    { id: 2, code: "INR", country: "India", currency: "Indian Rupee", symbol: "₹", active: true, conversion_rate: 83.50 },
-    { id: 3, code: "EUR", country: "Eurozone", currency: "Euro", symbol: "€", active: true, conversion_rate: 0.92 },
-    { id: 4, code: "GBP", country: "United Kingdom", currency: "British Pound", symbol: "£", active: false, conversion_rate: 0.79 },
-    { id: 5, code: "AED", country: "United Arab Emirates", currency: "UAE Dirham", symbol: "د.إ", active: true, conversion_rate: 3.67 }
-];
+import { useEffect, useState } from "react";
+import { readCurrencyMaster, subscribeToCurrencyMaster, updateCurrencyMaster } from "../currencyStore";
 
 const headCellSx = {
     whiteSpace: "nowrap" as const,
@@ -26,13 +19,15 @@ interface CurrencyIndexTableProps {
 }
 
 export default function CurrencyIndexTable({ onEdit }: CurrencyIndexTableProps) {
-    const [rows, setRows] = useState<Currency[]>(demoData);
+    const [rows, setRows] = useState<Currency[]>(readCurrencyMaster);
     const [page, setPage] = useState(0);
     const [deleteTarget, setDeleteTarget] = useState<Currency | null>(null);
 
     const [selected, setSelected] = useState<number[]>([]);
 
     const [rowsPerPage, setRowsPerPage] = useState(10);
+
+    useEffect(() => subscribeToCurrencyMaster(setRows), []);
 
     const handleChangePage = (_: unknown, newPage: number) => {
         setPage(newPage);
@@ -67,14 +62,14 @@ export default function CurrencyIndexTable({ onEdit }: CurrencyIndexTableProps) 
 
     const handleConfirmDelete = () => {
         if (!deleteTarget) return;
-        setRows((prev) => prev.filter((row) => row.id !== deleteTarget.id));
+        updateCurrencyMaster((prev) => prev.filter((row) => row.id !== deleteTarget.id));
         setSelected((prev) => prev.filter((id) => id !== deleteTarget.id));
         if (paginated.length === 1 && page > 0) setPage((current) => current - 1);
         setDeleteTarget(null);
     };
 
         const handleActiveChange = (id: number, active: boolean) => {
-            setRows((prev) =>
+                updateCurrencyMaster((prev) =>
                 prev.map((row) => (row.id === id ? { ...row, active } : row))
             );
         }

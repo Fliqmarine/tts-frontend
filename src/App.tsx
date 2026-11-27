@@ -14,7 +14,7 @@ import AirportCodesIndex from "./pages/master/airport-codes/AirportCodesIndex";
 import CurrenciesIndex from "./pages/master/currency/CurrenciesIndex";
 import CargoIndex from "./pages/master/cargo/CargoIndex";
 import CreateContactPage from "./pages/master/contact-list/ContactCreate";
-import CreateStockPage from "./pages/stocks/CreateStockPage";
+import StockCreatePage from "./pages/stocks/StockCreatePage";
 import StockListPage from "./pages/stocks/StockIndexPage";
 import StockFollowUpPage from "./pages/stocks/StockFollowUpPage";
 import StockHistoryPage from "./pages/stocks/StockHistoryPage";
@@ -59,13 +59,22 @@ import CreditNoteView from "./pages/invoices/CreditNoteView";
 import SaleInvoiceIndexPage from "./pages/finance/SaleInvoiceIndexPage";
 import ClientReceiptPage from "./pages/finance/ClientReceiptPage";
 import VendorInvoiceIndexPage from "./pages/finance/VendorInvoiceIndexPage";
-import InvoiceReport from "./pages/finance/InvoiceReportPage";
 import ProformaInvoiceCreatePage from "./pages/finance/ProformaInvoiceCreatePage";
 import ProformaInvoiceEditPage from "./pages/finance/ProformaInvoiceEditPage";
 import ProformaInvoiceIndexPage from "./pages/finance/ProformaInvoiceIndexPage";
 import ProformaReceiptUpdatePage from "./pages/finance/ProformaReceiptUpdatePage";
 import ProformaReceiptUpdateEditPage from "./pages/finance/ProformaReceiptUpdateEditPage";
 import ProformaInvoiceReceiptIndexPage from "./pages/finance/ProformaInvoiceReceiptIndexPage";
+import APUpdateIndexPage from "./pages/finance/APUpdateIndexPage";
+import APUpdateCreatePage from "./pages/finance/APUpdateCreatePage";
+import ApUpdateEditPage from "./pages/finance/ApUpdateEditPage";
+import VendorPaymentIndexPage from "./pages/finance/VendorPaymentIndexPage";
+import VendorPaymentCreatePage from "./pages/finance/VendorPaymentCreatePage";
+import APReportPage from "./pages/Reports/APReportPage";
+import ARReportPage from "./pages/Reports/ARReportPage";
+import InvoiceReport from "./pages/Reports/InvoiceReportPage";
+import ClientSummaryPage from "./pages/Reports/ClientSummaryPage";
+import ClientSummaryIndexPage from "./pages/Reports/ClientSummaryIndexPage";
 
 
 
@@ -110,7 +119,7 @@ function App() {
                   <Route path="/master/gl-code-child" element={<GLCodeChildrenIndex />} />
                   <Route path="/master/gl-code-subchild" element={<GLCodeSubChildrenIndex />} />
 
-                  <Route path="/stocks/create-stock" element={<CreateStockPage />} />
+                  <Route path="/stocks/create-stock" element={<StockCreatePage />} />
                   <Route path="/stocks/stock-list" element={<StockListPage />} />
                   <Route path="/stocks/follow-up" element={<StockFollowUpPage />} />
                   <Route path="/stocks/view/:id" element={<StockViewPage />} />
@@ -146,13 +155,24 @@ function App() {
                   <Route path="/finance/sale-invoice" element={<SaleInvoiceIndexPage />} />
                   <Route path="/finance/client-receipt" element={<ClientReceiptPage />} />
                   <Route path="/finance/vendor-invoice" element={<VendorInvoiceIndexPage />} />
-                  <Route path="/finance/invoice-report" element={<InvoiceReport />} />
+                  <Route path="/finance/vendor-payment" element={<VendorPaymentIndexPage />} />
+                  <Route path="/finance/vendor-payment/create" element={<VendorPaymentCreatePage />} />
                   <Route path="/finance/proforma-invoices" element={<ProformaInvoiceIndexPage />} />
                   <Route path="/finance/proforma-invoices/create" element={<ProformaInvoiceCreatePage />} />
                   <Route path="/finance/proforma-invoices/edit/:invoiceId" element={<ProformaInvoiceEditPage />} />
                   <Route path="/finance/proforma-invoices/receipt-update/:invoiceId" element={<ProformaReceiptUpdatePage />} />
                   <Route path="/finance/proforma-invoice-receipts" element={<ProformaInvoiceReceiptIndexPage />} />
                   <Route path="/finance/proforma-receipts/edit/:invoiceId" element={<ProformaReceiptUpdateEditPage />} />
+                  <Route path="/finance/AP-Update/create" element={<APUpdateCreatePage />} />
+                  <Route path="/finance/AP-Update/edit/:invoiceId" element={<ApUpdateEditPage />} />
+                  <Route path="/finance/AP-Update" element={<APUpdateIndexPage />} />
+
+                  <Route path="/report/AP-Report" element={<APReportPage />} />
+                  <Route path="/report/AR-Report" element={<ARReportPage />} />
+                  <Route path="/report/client-summary" element={<ClientSummaryIndexPage />} />
+                  <Route path="/report/client-summary/:client" element={<ClientSummaryPage />} />
+                  <Route path="/report/invoice-report" element={<InvoiceReport />} />
+
 
                 </Route>
             </Routes>

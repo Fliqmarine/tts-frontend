@@ -11,7 +11,7 @@ import { createTheme, alpha, type PaletteMode } from "@mui/material/styles";
  *  Usage:
  *    Wrap the app in <ColorModeProvider> (ColorModeContext.tsx), which calls
  *    getTtsTheme(mode) and renders ThemeProvider + CssBaseline for you.
- * #3dfe8a #FF6B6F
+ * #3dfe8a #FF6B6F #10243a #1F6F5F
  * ───────────────────────────────────────────────────────────── */
 
 /* ── Per-mode design tokens ── */
@@ -23,11 +23,13 @@ const tokens = {
             error: { main: "#F2545B" },
             warning: { main: "#FFB020" },
             success: { main: "#3DD598" },
+            excelGreen:{main:"#1d6f42"},
             info: { main: "#2F80ED" },
             background: { default: "#f5f6fe", paper: "#FFFFFF" },
             text: { main:"#3D5AFE",primary: "#1A1F36", secondary: "#6B7280", white:"#" },
             divider: "#c2ccfd",
         },
+        
         accent: "#3D5AFE", // icons, hover tint, scrollbar hover
         appBar: "#FFFFFF",
         appBarBorder: "#E7E9F3",
