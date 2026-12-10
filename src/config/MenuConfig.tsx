@@ -425,7 +425,7 @@ const NestedMenuItemPopup = ({ item }: { item: NavigationChild }) => {
                 <Grow in={isOpen} timeout={200} style={{ transformOrigin: "left top" }}>
                     <Paper
                         elevation={8}
-                        sx={{ minWidth: 220, py: 0.5, borderRadius: 2, border: "1px solid rgba(0,0,0,0.06)" }}
+                        sx={(theme) => ({ minWidth: 180, py: 0.5, borderRadius: 2, border: `1px solid ${theme.palette.divider}` })}
                     >
                         {item.children!.map((child, index) => {
                             const isChildActive = child.path
@@ -492,7 +492,7 @@ export default function NavigationMenu() {
                             {...(menu.path ? { component: Link, to: menu.path } : {})}
                             endIcon={menu.path ? undefined : <KeyboardArrowDownIcon />}
                             sx={(theme: any) => ({
-                                color: active || isOpen ? theme.palette.primary.main : "#000000",
+                                color: active || isOpen ? theme.palette.primary.main : "",
                                 fontWeight: active ? 700 : 600,
                                 fontSize: "0.775rem",
                                 borderRadius: 0,

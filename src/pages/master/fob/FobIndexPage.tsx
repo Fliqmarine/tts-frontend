@@ -22,6 +22,7 @@ import AddIcon from "@mui/icons-material/Add";
 import { CLIENT_TYPES, COUNTRIES, getClientTypeLabel, getCurrency } from "./types/fob.types";
 import type { Fob } from "./types/fob.types";
 import { getErrorMessage, getFob } from "./services/fob.api";
+import FobIndexHeader from "./components/FobIndexHeader";
 
 /* ------------------------------ Styling -------------------------------- */
 
@@ -86,19 +87,13 @@ export default function FobIndexPage() {
     };
 
     return (
-        <Box sx={{ p: { xs: 2, md: 3 }, bgcolor: "#f4f6fa", minHeight: "100%" }}>
+        <Box >
             {/* Header */}
-            <Box sx={{ display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center", mb: 3 }}>
+            <Box >
                 <Box>
-                    <Typography
-                        variant="h5" sx={{ fontWeight: 700, color: "text.primary", lineHeight: 1.2 }}
-                    >
-                        FOB
-                    </Typography>
+                    <FobIndexHeader/>
                 </Box>
-                <Button variant="contained" startIcon={<AddIcon />} onClick={goToCreate}>
-                    Create FOB
-                </Button>
+                
             </Box>
 
             {/* Filters */}

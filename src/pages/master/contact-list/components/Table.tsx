@@ -32,6 +32,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type { Contact } from "../types/contact.types";
 import { loadDemoContacts, saveDemoContacts } from "../data/demoContacts";
+import PDFDownloadButton from "../../../../components/pdf/PDFDownloadButton";
+import type { PDFColumn } from "../../../../components/pdf/pdf.types";
 
 export interface ContactFilters {
     search?: string;
@@ -104,6 +106,66 @@ export default function ContactsIndexTable({ onDelete, filters }: ContactsIndexT
         }
     };
 
+    const contactListPDFColumns: PDFColumn<Contact>[] = [
+        
+        {
+            key:"groupId",
+            label:"CATEGORY",
+            width:"8%",
+        },
+        {
+            key:"id",
+            label:"Contact Code",
+            width:"10%",
+            format: (value) => String(value).padStart(5,"0"),
+        },
+        {
+            key: "companyName",
+            label: "Client Name",
+            width: "16%",
+        },
+        {
+            key: "coordinatorInCharge",
+            label: "Coordinator In Charge",
+            width: "14%",
+            format: (_value, row) => row.coordinatorInCharge?.name || "-",
+        },
+        {
+            key: "stationCode",
+            label: "Station Code",
+            width: "10%",
+        },
+        {
+            key:"email",
+            label:"Email",
+            width:"16%",
+            format:(_,row) => row.email || row.coordinatorInCharge?.email || "-" 
+        },
+        {
+            key:"phone",
+            label:"Phone",
+            width:"10%",
+            format:(_,row) => row.phone || row.coordinatorInCharge?.phone || "-" 
+        },
+        {
+            key: "stationCode",
+            label: "Station Code",
+            width: "8%",
+        },
+        {
+            key: "status",
+            label: "Status",
+            width: "8%",
+            format: (value) =>
+            value === false ? "Inactive" : "Active",
+        },
+
+    ];
+
+    const selectedContacts =contacts.filter((Contacts) =>
+		selected.includes(Contacts.id)
+	);
+
     const handleExport = () => window.alert(`Exporting ${selected.length} items (Placeholder)`);
 
     return (
@@ -113,7 +175,15 @@ export default function ContactsIndexTable({ onDelete, filters }: ContactsIndexT
                     <Typography variant="body2" color="primary.main" sx={{ fontWeight: 600 }}>{selected.length} items selected</Typography>
                     <Box sx={{ display: "flex", gap: 1 }}>
                         <Button variant="contained" size="small" color="success" startIcon={<FileDownloadOutlinedIcon />} onClick={handleExport}>Export Excel</Button>
-                        <Button variant="contained" size="small" color="secondary" startIcon={<FileDownloadOutlinedIcon />} onClick={handleExport}>Export PDF</Button>
+                        {/* <Button variant="contained" size="small" color="secondary" startIcon={<FileDownloadOutlinedIcon />} onClick={handleExport}>Export PDF</Button> */}
+                        <PDFDownloadButton
+                            title="Client Report"
+                            fileName="TTS-Client-Report.pdf"
+                            columns={contactListPDFColumns}
+                            rows={selectedContacts}
+                            orientation="landscape"
+                            // orientation="portrait"
+                        />
                     </Box>
                 </Box>
             )}

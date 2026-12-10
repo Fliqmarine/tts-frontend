@@ -31,7 +31,7 @@ export default function CargoIndex() {
     };
 
     return (
-        <Box sx={{ p: 2 }}>
+        <Box>
             <CargoIndexHeader onCreate={handleCreate} />
             <CargoIndexTable onEdit={handleEdit} />
             <CargoDialog

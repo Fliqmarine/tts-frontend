@@ -78,7 +78,19 @@ export default function CargoIndexTable({ onEdit }: CargoIndexTableProps) {
     return (
         <Box>
             {selected.length > 0 && (
-                <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", px: 2, py: 1, mb: 1, bgcolor: "action.hover", borderRadius: 2, border: "1px solid", borderColor: "divider" }}>
+                <Box 
+                    sx={{
+						display: "flex",
+						alignItems: "center",
+						justifyContent: "space-between",
+						px: 2,
+						py: 1,
+						mb: 1,
+						bgcolor: "action.hover",
+						borderRadius: 2,
+						border: "1px solid",
+						borderColor: "divider",
+					}}                    >
                     <Typography variant="body2" color="primary.main" sx={{ fontWeight: 600 }}>{selected.length} items selected</Typography>
                 <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, justifyContent: "flex-end" }}>
                         <Button

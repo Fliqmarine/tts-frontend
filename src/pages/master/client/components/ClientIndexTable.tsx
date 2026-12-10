@@ -28,6 +28,11 @@ import {
 } from "@mui/material";
 import { alpha } from "@mui/material/styles";
 
+// For PDF Export
+import TablePDFButton from "../../../../components/pdf/TablePDFButton";
+import type { PDFColumn } from "../../../../components/pdf/pdf.types";
+
+
 interface ClientTableRow {
 	id: number;
 	companyName: string;
@@ -100,6 +105,61 @@ export default function ClientIndexTable<T extends ClientTableRow>({
 			setSelected((previous) => [...new Set([...previous, ...filteredClients.map((client) => client.id)])]);
 		}
 	};
+	
+	const clientPDFColumns: PDFColumn<T>[] = [
+	{
+		key: "id",
+		label: "Contact Code",
+		width: "8%",
+		format: (value) => String(value).padStart(5, "0"),
+	},
+	{
+		key: "companyName",
+		label: "Client Name",
+		width: "18%",
+	},
+	{
+		key: "stationCode",
+		label: "Station Code",
+		width: "10%",
+	},
+	{
+		key: "email",
+		label: "Email",
+		width: "18%",
+		format: (_, row) =>
+		row.email || row.coordinatorInCharge?.email || "-",
+	},
+	{
+		key: "phone",
+		label: "Phone",
+		width: "12%",
+		format: (_, row) =>
+		row.phone || row.coordinatorInCharge?.phone || "-",
+	},
+	{
+		key: "country",
+		label: "Country",
+		width: "12%",
+	},
+	{
+		key: "keyAccountManager",
+		label: "Key Account Manager",
+		width: "14%",
+	},
+	{
+		key: "status",
+		label: "Status",
+		width: "8%",
+		format: (value) =>
+		value === false ? "Inactive" : "Active",
+	},
+	];
+
+	const selectedClients = clients.filter((client) =>
+		selected.includes(client.id)
+	);
+
 
 	const handleExport = () => {
 		window.alert(`Exporting ${selected.length} items (Placeholder)`);
@@ -135,7 +195,7 @@ export default function ClientIndexTable<T extends ClientTableRow>({
 						>
 							Export Excel
 						</Button>
-						<Button
+						{/* <Button
 							variant="contained"
 							size="small"
 							color="secondary"
@@ -143,7 +203,16 @@ export default function ClientIndexTable<T extends ClientTableRow>({
 							onClick={handleExport}
 						>
 							Export PDF
-						</Button>
+						</Button> */}
+
+						<TablePDFButton
+							title="Client Report"
+							fileName="TTS-Client-Report.pdf"
+							columns={clientPDFColumns}
+							rows={selectedClients}
+							orientation="landscape"
+							// orientation="portrait"
+						/>
 					</Box>
 				</Box>
 			)}

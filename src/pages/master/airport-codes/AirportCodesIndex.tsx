@@ -31,7 +31,7 @@ export default function AirportCodesIndex() {
     };
 
     return (
-        <Box sx={{ p: 2 }}>
+        <Box>
             <Header onCreate={handleCreate} />
             <Table  onEdit={handleEdit} />
             <AirportCodesDialog 

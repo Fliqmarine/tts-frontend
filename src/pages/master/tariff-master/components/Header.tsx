@@ -13,8 +13,7 @@ export default function Header({ onCreate }: TariffMasterDialogProps) {
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                py: 1,
-                px: 1,
+                
             }}
         >
             <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>

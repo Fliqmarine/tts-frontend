@@ -123,14 +123,8 @@ const MobileMenuNode = ({
                 component={!hasChildren && item.path ? Link : "div"}
                 to={!hasChildren && item.path ? item.path : "#"}
                 onClick={handleClick}
-                sx={(theme) => ({
-                    pl: 2 + level * 2,
-                    color: isActive
-                        ? theme.palette.mode === "dark"
-                            ? theme.palette.primary.light
-                            : theme.palette.primary.main
-                        : "inherit",
-                })}
+                sx={{ pl: 2 + level * 2, borderRadius: 1.5, bgcolor: isActive ? "rgba(255,255,255,0.16)" : "transparent" }}
+            
             >
                 <ListItemText
                     primary={<span style={{ fontWeight: isActive ? 600 : 400 }}>{item.label}</span>}
@@ -303,15 +297,10 @@ function TopBar() {
                 >
                     {/* The logo is dark artwork: turn it white on the dark drawer */}
                     <Box
-                        component="img"
-                        src={logo}
-                        alt="TTS Portal"
-                        sx={(theme) => ({
-                            height: 40,
-                            filter: theme.palette.mode === "dark" ? "brightness(0) invert(1)" : "none",
-                        })}
-                    />
-                </Box>
+    component="img" src={logo} alt="TTS Portal"
+    sx={(theme) => ({ height: { xs: 26, md: 30 }, filter: theme.palette.mode === "dark" ? "brightness(0) invert(1)" : "none" })}
+/>
+                    </Box>
                 <List sx={{ overflowY: "auto" }}>
                     {navigationMenus.map((menu, idx) => (
                         <MobileMenuGroup key={menu.label || idx} menu={menu} onClose={closeDrawer} />
